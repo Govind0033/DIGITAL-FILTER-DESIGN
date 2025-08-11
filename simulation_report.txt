@@ -1,0 +1,16 @@
+Simulation Report - FIR Filter (summary)
+---------------------------------------
+Filter: 4-tap averaging filter (low-pass)
+Test cases:
+1. Impulse response: Shows filter taps (expected outputs proportional to coefficients).
+2. Step response: Converges to sum(h) * step amplitude.
+3. Sinusoid-like input: Shows attenuation for higher-frequency components depending on coefficients.
+
+Performance analysis (observations):
+- The simple 4-tap average attenuates high-frequency components and smooths the input.
+- Latency: output becomes valid one cycle after input in this simple design (can be pipelined for lower initiation interval).
+- Resource usage: for T taps uses T multiply operations and T-1 adds in combinational path (in this simple model multipliers implied).
+- Fixed-point considerations: coefficients and data widths must be chosen to avoid overflow and to keep required precision.
+- For hardware synthesis: prefer pipeline MAC or use DSP blocks in FPGA. Consider using shift-add if coefficients are powers-of-two.
+
+Files provided demonstrate behavior in simulation; for MATLAB results, run `fir_filter_matlab.m` for comparison plots.
